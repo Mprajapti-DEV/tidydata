@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TidyData: free data cleaning for everyone</title>
+<meta name="claude:search" content="A free, private data cleaning tool that runs in the browser. Upload a CSV, get a plain-English health check, fix problems with one click or by editing cells, and copy the equivalent pandas code. Built for nonprofits and small teams without a data person. Similar to a simple spreadsheet cleaner or OpenRefine.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/alasql@4.5.2/dist/alasql.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/read-excel-file@5.8.5/bundle/read-excel-file.min.js"></script>
+</head>
+<body>
+<main>
+<h1>TidyData</h1>
+<p class="lead">Clean messy spreadsheets in a few clicks. Free, private, and built for nonprofits and small teams without a data person.</p>
+<p id="ms" role="status"></p>
+<section id="st">
+<label class="dz" id="dz"><input type="file" id="fi" accept=".csv,.tsv,.txt,.xlsx"><b>Drop a CSV or Excel (.xlsx) file here</b>, or click to choose one<br><span class="sub">Up to 500,000 rows (about 80 MB). Big files can take several seconds. Excel files: first sheet only. Your file stays on your device.</span></label>
+<div class="row"><button class="p" id="sm">Try sample data</button><span class="sub">A made-up volunteer sign-up sheet with typical problems.</span></div>
+</section>
+<div id="ap" hidden>
+<section class="cd"><h2>1. Health check</h2><div class="row" id="hc"></div><ul class="iss" id="is"></ul><div class="tw"><table id="ct"></table></div></section>
+<section class="cd"><h2>2. Clean <small>Auto-clean makes only the safe fixes. It never guesses missing values, so that choice stays with you.</small></h2><div class="row" id="ac"></div><div id="fd"></div><input type="file" id="rf" accept=".json" hidden></section>
+<section class="cd"><h2>3. Review and edit <small>Click any cell to change it. Edited cells turn yellow.</small></h2>
+<div class="row"><button id="pv">Previous</button><span id="pi" class="sub"></span><button id="nx">Next</button></div>
+<div class="tw"><table id="dt"></table></div></section>
+<section class="cd"><h2>4. What changed <small>Save these steps as a recipe to repeat them on next month’s file.</small></h2><ol id="lg"></ol>
+<div class="row"><button id="un">Undo</button><button id="rs">Reset to original</button><button id="sr">Save recipe</button><button class="p" id="dl">Download cleaned CSV</button><button id="cc">Copy CSV</button><button id="cp">Copy pandas code</button></div>
+<textarea id="ou" hidden readonly aria-label="Output"></textarea></section>
+<section class="cd"><h2>5. Ask questions with SQL <small>Click a question to see the SQL that answers it, or write your own. Your table is called <code>data</code>. Put [square brackets] around column names that contain spaces.</small></h2>
+<div class="row" id="ex"></div>
+<textarea id="sq" aria-label="SQL query" spellcheck="false">SELECT * FROM data LIMIT 20</textarea>
+<div class="row"><button class="p" id="rq">Run query</button><span class="sub" id="qi"></span></div>
+<div class="tw"><table id="qt"></table></div></section>
+<section class="cd"><h2>6. Chart <small>Pick columns and the SQL is written for you, so you can see how it works.</small></h2>
+<div class="row"><select id="kt" aria-label="Chart type"><option value="bar">Bar</option><option value="line">Line</option><option value="pie">Pie</option><option value="hist">Histogram</option><option value="scatter">Scatter</option></select> X <select id="cx" aria-label="X column"></select> Y <select id="cy" aria-label="Y column"></select> <select id="ca" aria-label="Calculation"><option value="COUNT">Count</option><option value="SUM">Sum</option><option value="AVG">Average</option></select> <button class="p" id="dw">Draw chart</button><button id="cq">Chart last query result</button></div>
+<div style="position:relative;height:340px"><canvas id="cv"></canvas></div></section>
+<section class="cd"><h2>7. Dashboard <small>Pin charts, numbers, and tables here, then download a page you can share. Pinned items are snapshots of your data at the moment you pin them.</small></h2>
+<div class="row"><input id="dbt" value="My dashboard" aria-label="Dashboard title"><button id="pc">Pin current chart</button><button id="pk">Pin query result as a number</button><button id="pt">Pin query result as a table</button><button id="pn">Add a note</button></div>
+<div class="dbg" id="db"></div>
+<div class="row"><button class="p" id="dd">Download dashboard (HTML)</button></div></section>
+</div>
+<p class="sub" style="margin-top:28px">Everything runs in your browser. Nothing is uploaded or stored. Dates like 01/05/2024 are read as month/day/year. These checks are rules of thumb, so review each change before relying on it. If a download is blocked, use Copy CSV instead.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
